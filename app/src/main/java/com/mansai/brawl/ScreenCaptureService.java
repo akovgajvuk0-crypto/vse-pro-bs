@@ -55,8 +55,12 @@ public class ScreenCaptureService extends Service {
             ByteBuffer buffer=plane.getBuffer();
             int pixelStride=plane.getPixelStride(), rowStride=plane.getRowStride();
             int w=image.getWidth(),h=image.getHeight();
-            Bitmap full=Bitmap.createBitmap(w,h,Bitmap.Config.ARGB_8888);
-            full.copyPixelsFromBuffer(buffer);
+            int rowPadding=Math.max(0,rowStride-pixelStride*w);
+            int paddedWidth=w+rowPadding/pixelStride;
+            Bitmap padded=Bitmap.createBitmap(paddedWidth,h,Bitmap.Config.ARGB_8888);
+            padded.copyPixelsFromBuffer(buffer);
+            Bitmap full=Bitmap.createBitmap(padded,0,0,w,h);
+            padded.recycle();
             Bitmap scaled=Bitmap.createScaledBitmap(full,180,320,false);
             int[] pixels=new int[180*320]; scaled.getPixels(pixels,0,180,0,0,180,320);
             DodgeEngine.Result result=engine.analyze(pixels,180,320);
