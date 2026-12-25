@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">MANS AI</string>
+    <string name="accessibility_description">MANS AI: управление виртуальным джойстиком для уклонения.</string>
+</resources>
